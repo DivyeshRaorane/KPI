@@ -1,0 +1,23 @@
+BEGIN;
+
+-- 1. Delete previous data
+DELETE FROM kpi_dashboard;
+
+-- 2. Insert new dataset
+INSERT INTO kpi_dashboard 
+(dept, kpi, unit, target, jan, feb, mar, ytd_avg, percent_vs_target, status)
+VALUES
+('PRODUCTION', 'First Pass Yield (FPY)', '%', 93, 72, 78, 96.2, 89.0, 97, 'Watch'),
+('PRODUCTION', 'Production Plan Adherence', '%', 94, 98, 101, 99, 99.3, 105, 'On Target'),
+('PRODUCTION', 'Machine Utilisation Rate', '%', 85, 18, 20, 55, 31, 36, 'Off Target'),
+
+('OPERATIONS', 'OTIF — On-Time In-Full Delivery', '%', 96, 99, 100, 100, 99.7, 104, 'On Target'),
+('OPERATIONS', 'Capacity Utilisation', '%', 72, 62, 71, 77, 70, 97, 'Watch'),
+
+('PLANT QUALITY', 'Internal DPPM', 'PPM', 850, 240.50, 110.20, 105.80, 152.20, 128, 'Off Target'),
+('PLANT QUALITY', 'Customer DPPM (0 km)', 'PPM', 300, 0, 140.00, 0, 46.70, 155, 'Off Target'),
+
+('PLANT QUALITY', 'Customer Complaint Rate', 'Count', 0, 0, 0, 0, 0, 100, 'On Target'),
+('PLANT QUALITY', '8D / Corrective Action Closure', '%', 100, 100, 100, 100, 100, 100, 'On Target');
+
+COMMIT;
